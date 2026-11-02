@@ -24,9 +24,9 @@ settings:
         - -Djunit.platform.reporting.open.xml.enabled=true
 
   kotlin:
-    version: 2.4.20
-    languageVersion: 2.4
-    apiVersion: 2.4
+    version: 2.5.0-Beta2
+    languageVersion: 2.5
+    apiVersion: 2.5
     explicitApi: strict
     progressiveMode: true
     allWarningsAsErrors: true
@@ -40,7 +40,8 @@ settings:
       - -Xcontext-sensitive-resolution
       - -Xconsistent-data-class-copy-visibility
       - -Xname-based-destructuring=complete
-      - -Xwhen-expressions=indy
+      - -Xexplicit-context-arguments
+      - -Xcompanion-blocks-and-extensions
     optIns:
       - kotlin.ExperimentalStdlibApi
       - kotlin.ExperimentalUnsignedTypes
