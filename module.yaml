@@ -20,8 +20,8 @@ settings:
 
     test:
       junitPlatformVersion: 6.1.3
-      freeJvmArgs:
-        - -Djunit.platform.reporting.open.xml.enabled=true
+      systemProperties:
+        junit.platform.reporting.open.xml.enabled: "true"
 
   kotlin:
     version: 2.5.0
@@ -33,23 +33,26 @@ settings:
     suppressWarnings: false
     verbose: false
     freeCompilerArgs:
-      - -Wextra
       - -Xcollection-literals
+      - -Xcompanion-blocks-and-extensions
+      - -Xconsistent-data-class-copy-visibility
+      - -Xcontext-sensitive-resolution
+      - -Xexplicit-context-arguments
+      - -Xname-based-destructuring=complete
+      - -Wextra
       - -Xreport-all-warnings
       - -Xreturn-value-checker=full
-      - -Xcontext-sensitive-resolution
-      - -Xconsistent-data-class-copy-visibility
-      - -Xname-based-destructuring=complete
-      - -Xexplicit-context-arguments
-      - -Xcompanion-blocks-and-extensions
+      - -Xstrict-equality-for-structural-classes
+      - -Xwhen-expressions=indy
     optIns:
       - kotlin.ExperimentalStdlibApi
       - kotlin.ExperimentalUnsignedTypes
+      - kotlin.concurrent.atomics.ExperimentalAtomicApi
       - kotlin.contracts.ExperimentalContracts
-      - kotlin.io.encoding.ExperimentalEncodingApi
+      - kotlin.contracts.ExperimentalExtendedContracts
+      - kotlin.text.unicode.ExperimentalUnicodeApi
       - kotlin.time.ExperimentalTime
       - kotlin.uuid.ExperimentalUuidApi
-      - kotlin.concurrent.atomics.ExperimentalAtomicApi
 
   publishing:
     enabled: true
