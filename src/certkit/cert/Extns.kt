@@ -1,13 +1,18 @@
 package certkit.cert
 
-import java.security.cert.*
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.toLocalDateTime
+import java.security.cert.CertPathValidator
+import java.security.cert.CertificateFactory
+import java.security.cert.PKIXParameters
+import java.security.cert.TrustAnchor
+import java.security.cert.X509Certificate
 import javax.naming.ldap.LdapName
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Instant
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 
 /** Returns the subject common name (CN) from the certificate's distinguished name. */
 public val X509Certificate.commonName: String
@@ -33,6 +38,7 @@ public val X509Certificate.subjectAltNames: List<String>
               1,
               2,
               7 -> it[1].toString()
+
               else -> null
             }
           }
@@ -69,7 +75,8 @@ public val X509Certificate.startDateUtc: LocalDateTime
 /** Returns the certificate's start (notBefore) date/time in the system's local time zone. */
 public val X509Certificate.startDate: LocalDateTime
   get() =
-      Instant.fromEpochMilliseconds(notBefore.time).toLocalDateTime(TimeZone.currentSystemDefault())
+      Instant.fromEpochMilliseconds(notBefore.time)
+          .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
 /** Returns the certificate's expiry (notAfter) date/time in UTC. */
 public val X509Certificate.expiryDateUtc: LocalDateTime
@@ -78,7 +85,8 @@ public val X509Certificate.expiryDateUtc: LocalDateTime
 /** Returns the certificate's expiry (notAfter) date/time in the system's local time zone. */
 public val X509Certificate.expiryDate: LocalDateTime
   get() =
-      Instant.fromEpochMilliseconds(notAfter.time).toLocalDateTime(TimeZone.currentSystemDefault())
+      Instant.fromEpochMilliseconds(notAfter.time)
+          .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
 
 /** Returns `true` if this certificate has expired. */
 public val X509Certificate.isExpired: Boolean

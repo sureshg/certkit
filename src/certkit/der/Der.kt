@@ -1,7 +1,5 @@
 package certkit.der
 
-import java.math.BigInteger
-import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format
@@ -9,6 +7,8 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
+import java.math.BigInteger
+import kotlin.time.Instant
 
 /**
  * ASN.1 DER (Distinguished Encoding Rules) encoder/decoder — the binary format used inside X.509
