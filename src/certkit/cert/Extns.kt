@@ -4,6 +4,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
+import java.security.MessageDigest
 import java.security.cert.CertPathValidator
 import java.security.cert.CertificateFactory
 import java.security.cert.PKIXParameters
@@ -95,6 +96,10 @@ public val X509Certificate.isExpired: Boolean
 /** Returns the remaining duration until this certificate expires (negative if already expired). */
 public val X509Certificate.expiresIn: Duration
   get() = Instant.fromEpochMilliseconds(notAfter.time) - Clock.System.now()
+
+/** SHA-256 over the DER-encoded SubjectPublicKeyInfo, as lowercase hex. */
+public fun X509Certificate.spkiSha256(): String =
+    MessageDigest.getInstance("SHA-256").digest(publicKey.encoded).toHexString()
 
 /**
  * Returns `true` if this certificate chain is signed by one of the given [root] CA certificates.
